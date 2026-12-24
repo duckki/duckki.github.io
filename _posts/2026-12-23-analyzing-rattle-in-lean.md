@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Analyzing Anthropic’s Rattle"
+title: "Analyzing Rattle in Lean"
 date: 2026-12-23 00:00:00 -0800
 description: "How Rattle integrates AnTT contracts into a Rust-like language, how much Rust MIR fits into Rattle, and where borrowing and execution safety diverge."
 tags:
