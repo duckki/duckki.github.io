@@ -33,6 +33,7 @@ only on pages that contain the corresponding notation.
 
 ```sh
 npm run lint
+npm test
 JEKYLL_ENV=production bundle exec rake test
 git diff --check
 ```
@@ -41,6 +42,11 @@ The test task runs unit tests, builds production HTML, validates internal links 
 GraphQL highlighting, and checks analytics in production and development builds.
 Production pages must contain the analytics beacon exactly once; development
 pages must not contain it. Test helpers and fixtures are excluded from the site.
+
+`npm test` checks inline/display math, macros, error handling, and linter
+compatibility. A temporary scoped override selects patched KaTeX 0.18.2 for the
+linter's math extension. Remove it when that extension supports a patched version
+directly. This does not change the site's MathJax renderer.
 
 `bundle exec rake links` additionally checks external links. The monthly link-check
 workflow limits request concurrency and retries transient failures twice with

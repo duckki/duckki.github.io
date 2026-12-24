@@ -76,6 +76,7 @@ deterministic set:
 
 ```sh
 npm run lint
+npm test
 JEKYLL_ENV=production bundle exec rake test
 git diff --check
 ```
