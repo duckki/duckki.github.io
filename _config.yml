@@ -71,9 +71,11 @@ exclude:
   - cspell.json
   - Gemfile
   - Gemfile.lock
+  - lib
   - node_modules
   - package.json
   - package-lock.json
   - Rakefile
   - README.md
+  - test
   - vendor

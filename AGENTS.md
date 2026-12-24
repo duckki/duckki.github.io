@@ -81,12 +81,19 @@ git diff --check
 ```
 
 - `bundle exec rake test` builds with strict front matter and runs HTML-Proofer
-  against generated HTML and internal links.
+  against generated HTML and internal links. It also runs unit tests and verifies
+  that every production page has exactly one analytics beacon and development
+  pages have none.
 - Use `bundle exec rake links` when changing external links or investigating the
   scheduled link-check workflow. It contacts third-party sites and may encounter
   transient rate limits, so it is not part of every local change.
 - For analytics changes, additionally compare development and production output
   for the Cloudflare beacon.
+- Run `actionlint` when changing workflows if installed. Unit tests check action
+  SHA pins, job timeouts, checkout credentials, and main-only deployment gates.
+- Security checks are separate from deterministic tests: use `npm run audit` and
+  `bundle exec bundler-audit check --update`. Do not suppress advisories or force
+  incompatible dependency upgrades to make an audit green.
 
 ## Review, commit, and publishing workflow
 
@@ -97,7 +104,12 @@ git diff --check
 - If the user requests only `commit`, create a terse, intentional commit and stop
   before pushing. If the user explicitly requests `push`, `publish`, or
   `commit & push`, continue through the requested push.
-- The publishing branch is `main`. A push to `main` triggers
+- This project does not use pull requests for publishing. Work on a branch and
+  push it to run CI. After `Content quality` and `Build and validate` pass,
+  fast-forward `main` to that exact tested commit and push `main`. If `main`
+  advances, incorporate it into the working branch and rerun CI. Required checks
+  apply to administrators too; never bypass branch protection.
+- A push to `main` triggers
   `.github/workflows/pages.yml`, which lints content, builds and validates the
   production site, uploads `_site` as a Pages artifact, and deploys it. Never
   commit or manually upload `_site`.

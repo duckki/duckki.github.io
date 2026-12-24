@@ -12,7 +12,7 @@ tags:
 <!-- cspell:words componentwise Formedness GraphQL GraphQL's graphql graphql-lean graphql-static-analysis mathit mathrm operatorname overcounting preorder println sizedFields supergraph undercount undercounting -->
 
 Several GraphQL implementations support the
-[IBM `@cost` directive](https://ibm.github.io/graphql-specs/cost-spec.html) or a
+[IBM `@cost` directive](https://ibm-labs.github.io/graphql-specs/cost-spec.html) or a
 similar cost control. They use a static estimate to reject queries whose cost
 exceeds a configured limit. How hard could that be?
 
@@ -108,7 +108,7 @@ reusable verified framework in `graphql-lean` and its practical Rust port.
 
 ## IBM static cost as an end-to-end case study
 
-The [IBM GraphQL Cost Directives specification](https://ibm.github.io/graphql-specs/cost-spec.html)
+The [IBM GraphQL Cost Directives specification](https://ibm-labs.github.io/graphql-specs/cost-spec.html)
 is a useful stress test because its result depends on nearly every part of
 GraphQL query analysis. It assigns schema weights through `@cost`, derives list
 bounds through `@listSize`, and reports type and field costs separately.
@@ -322,7 +322,7 @@ reasoning.
 #### Case 5: Signed weights and merged child selections
 
 Duplicate counting is usually conservative only because costs are nonnegative.
-The [IBM specification](https://ibm.github.io/graphql-specs/cost-spec.html)
+The [IBM specification](https://ibm-labs.github.io/graphql-specs/cost-spec.html)
 allows signed type weights, which reverses that intuition.
 
 Consider this schema:

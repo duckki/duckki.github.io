@@ -34,10 +34,44 @@ only on pages that contain the corresponding notation.
 ```sh
 npm run lint
 JEKYLL_ENV=production bundle exec rake test
+git diff --check
 ```
 
-`bundle exec rake links` additionally checks external links and is run by the scheduled link-check workflow.
+The test task runs unit tests, builds production HTML, validates internal links and
+GraphQL highlighting, and checks analytics in production and development builds.
+Production pages must contain the analytics beacon exactly once; development
+pages must not contain it. Test helpers and fixtures are excluded from the site.
+
+`bundle exec rake links` additionally checks external links. The monthly link-check
+workflow limits request concurrency and retries transient failures twice with
+backoff. Persistent failures and broken links still fail the check.
+
+Security checks also run weekly and on pushes that change dependencies:
+
+```sh
+npm run audit
+bundle exec bundler-audit check --update
+```
+
+The npm check includes development tooling, reports all severities, and fails on
+moderate or higher findings. The Ruby check fails on any reported gem advisory.
+These checks use current advisory databases and are separate from deterministic
+site validation. Dependabot checks for dependency updates weekly.
+
+Actions are pinned to upstream commit SHAs, with version comments maintained by
+Dependabot. If installed, run `actionlint` when editing workflow files; unit tests
+also verify the action pins, timeouts, credential settings, and deployment gates.
 
 ## Publishing
 
-Pull requests build and validate the site without deploying it. A push to `main` builds the same source and publishes the generated artifact through GitHub Pages.
+No pull request is required. Work on a branch, push it, and wait for the GitHub
+Actions checks **Content quality** and **Build and validate** to pass. Then
+fast-forward `main` to that exact tested commit and push `main`. Branch protection
+requires those checks for administrators too; force-pushes and branch deletion
+are disabled. If `main` advances, incorporate it into the working branch and
+rerun CI before publishing.
+
+Branch pushes and pull requests validate the site without deploying it. Only
+`main` publishes the generated artifact through GitHub Pages. Deployments are
+restricted to `main` both in the workflow and the Pages environment. Monitor the
+deployment and verify the live site after publishing.
