@@ -7,11 +7,17 @@
     "lint:markdown": "markdownlint-cli2 \"**/*.md\" \"#.scratch\" \"#node_modules\" \"#vendor\" \"#_site\" --no-globs",
     "lint:spelling": "cspell lint --gitignore --no-progress --show-suggestions README.md _posts/**/*.md about.md archive.md index.md 404.html",
     "lint": "npm run lint:markdown && npm run lint:spelling",
-    "audit": "npm audit --audit-level=moderate"
+    "audit": "npm audit --audit-level=moderate",
+    "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
     "cspell": "10.7.0",
     "markdownlint-cli2": "0.25.0"
+  },
+  "overrides": {
+    "micromark-extension-math": {
+      "katex": "0.18.2"
+    }
   },
   "engines": {
     "node": ">=22.18.0"

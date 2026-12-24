@@ -32,6 +32,9 @@ jobs:
       - name: Install content tooling
         run: npm ci --ignore-scripts
 
+      - name: Test math tooling compatibility
+        run: npm test
+
       - name: Lint Markdown
         run: npm run lint:markdown
 
