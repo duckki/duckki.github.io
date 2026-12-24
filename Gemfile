@@ -13,6 +13,6 @@ end
 group :test do
   gem "bundler-audit", "~> 0.9"
   gem "html-proofer", "~> 5.2.3"
-  gem "minitest", "~> 5.0"
+  gem "minitest", "~> 6.1"
   gem "rake", "~> 13.4"
 end
